@@ -42,8 +42,8 @@ class TriestBase:
         if not shared:
             return
         self.tau += delta * len(shared)
-        for node, inc in ((u, delta * len(shared)), (v, delta * len(shared))):
-            val = self.tau_local.get(node, 0.0) + inc
+        for node, increment in ((u, delta * len(shared)), (v, delta * len(shared))):
+            val = self.tau_local.get(node, 0.0) + increment
             if val == 0.0:
                 self.tau_local.pop(node, None)
             else:
@@ -97,10 +97,10 @@ class TriestImpr:
         shared = shared_neighbors(self.adj_list, u, v)
         if not shared:
             return
-        inc = eta * len(shared)
-        self.tau += inc
-        self.tau_local[u] = self.tau_local.get(u, 0.0) + inc
-        self.tau_local[v] = self.tau_local.get(v, 0.0) + inc
+        increment = eta * len(shared)
+        self.tau += increment
+        self.tau_local[u] = self.tau_local.get(u, 0.0) + increment
+        self.tau_local[v] = self.tau_local.get(v, 0.0) + increment
         for c in shared:
             self.tau_local[c] = self.tau_local.get(c, 0.0) + eta
 

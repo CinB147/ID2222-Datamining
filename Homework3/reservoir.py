@@ -14,7 +14,7 @@ class Reservoir: #reservoir sampling (Vitter's Algorithm R) for up to M stream i
     def __len__(self):
         return len(self.sample)
 
-    def add(self, item): #Process one item from the stream; returns (inserted, evicted)
+    def add(self, item): #Process one item from the stream; returns (inserted, discard)
         self.t += 1
         if self.t <= self.M:
             self.sample.append(item)
@@ -22,9 +22,9 @@ class Reservoir: #reservoir sampling (Vitter's Algorithm R) for up to M stream i
 
         if self.rng.random() < self.M / self.t:
             idx = self.rng.randrange(self.M)
-            evicted = self.sample[idx]
+            discard = self.sample[idx]
             self.sample[idx] = item
-            return True, evicted
+            return True, discard
 
         return False, None
 
